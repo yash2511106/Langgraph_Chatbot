@@ -26,7 +26,7 @@ llm = ChatGoogleGenerativeAI(
 # 2. Tools
 
 
-search_tool = DuckDuckGoSearchRun(region="us-en")
+search_tool = DuckDuckGoSearchRun()
 
 @tool
 def calculator(first_num: float, second_num: float, operation: str) -> dict:
@@ -61,7 +61,12 @@ def get_stock_price(symbol: str) -> dict:
     Fetch latest stock price for a given symbol (e.g. 'AAPL', 'TSLA') 
     using Alpha Vantage with API key in the URL.
     """
-    url = f"https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol={symbol}&apikey=C9PE94QUEW9VWGFM"
+    url = (
+    f"https://www.alphavantage.co/query"
+    f"?function=GLOBAL_QUOTE"
+    f"&symbol={symbol}"
+    f"&apikey={os.getenv('ALPHA_VANTAGE_API_KEY')}"
+)
     r = requests.get(url)
     return r.json()
 
