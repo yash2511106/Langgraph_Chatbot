@@ -95,7 +95,10 @@ tool_node = ToolNode(tools)
 
 # 5. Checkpointer
 
-conn = sqlite3.connect(database="chatbot.db", check_same_thread=False)
+conn = sqlite3.connect(
+    ":memory:",
+    check_same_thread=False
+)
 checkpointer = SqliteSaver(conn=conn)
 
 
